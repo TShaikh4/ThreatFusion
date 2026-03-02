@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreatFusion Daily Digest</title>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe3ea;
+      --critical: #b91c1c;
+      --high: #b45309;
+      --medium: #1d4ed8;
+      --low: #334155;
+      --chip: #eef2f7;
+      --finance: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top right, #dce8ff 0%, var(--bg) 45%);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .subtle { color: var(--muted); font-size: 0.92rem; }
+
+    .header-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin: 14px 0;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fbfdff;
+    }
+
+    .metric .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric .value { font-size: 1.3rem; font-weight: 700; }
+
+    .notice {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .warn { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+    .error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    .card-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .card-title { margin: 0 0 8px; font-weight: 700; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+    .badge {
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--chip);
+      border: 1px solid #d4dde7;
+    }
+
+    .source-badge { background: #e0e7ff; border-color: #c7d2fe; color: #3730a3; }
+    .severity-critical { background: #fee2e2; border-color: #fecaca; color: var(--critical); }
+    .severity-high { background: #ffedd5; border-color: #fed7aa; color: var(--high); }
+    .severity-medium { background: #dbeafe; border-color: #bfdbfe; color: var(--medium); }
+    .severity-low { background: #e2e8f0; border-color: #cbd5e1; color: var(--low); }
+    .finance-badge { background: #ccfbf1; border-color: #99f6e4; color: var(--finance); }
+
+    .line-clamp {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--muted);
+      min-height: 2.8em;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 8px;
+      vertical-align: top;
+    }
+
+    th button {
+      border: none;
+      background: none;
+      font: inherit;
+      cursor: pointer;
+      color: #1d4ed8;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .empty {
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--muted);
+      background: #fbfdff;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 14px; }
+      .card-grid { grid-template-columns: 1fr; }
+      table, thead, tbody, th, td, tr { display: block; }
+      th { position: absolute; left: -9999px; }
+      tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; padding: 8px; }
+      td { border: none; padding: 4px 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>ThreatFusion Daily Digest</h1>
+      <p class="subtle">Generated at {{ generated_at }} | Max source cap: {{ max_items_per_source }}</p>
+    </section>
+
+    <section>
+      <h2>Digest Header</h2>
+      <div class="header-grid">
+        <div class="metric"><div class="label">Raw Ingested</div><div class="value">{{ raw_ingested_total }}</div></div>
+        <div class="metric"><div class="label">After Dedup</div><div class="value">{{ deduplicated_total }}</div></div>
+        <div class="metric"><div class="label">Finance Relevant</div><div class="value">{{ finance_total }}</div></div>
+        <div class="metric"><div class="label">CISA KEV</div><div class="value">{{ source_breakdown.CISA_KEV }}</div></div>
+        <div class="metric"><div class="label">OTX</div><div class="value">{{ source_breakdown.OTX }}</div></div>
+        <div class="metric"><div class="label">CISA Alerts</div><div class="value">{{ source_breakdown.CISA_ALERTS }}</div></div>
+      </div>
+
+      {% for warning in warnings %}
+      <div class="notice warn">Warning: {{ warning }}</div>
+      {% endfor %}
+
+      {% for error in errors %}
+      <div class="notice error">Source Error: {{ error }}</div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Critical &amp; High Priority Items</h2>
+      {% if priority_items %}
+      <div class="card-grid">
+        {% for item in priority_items %}
+        <article class="card">
+          <h3 class="card-title">{{ item.title }}</h3>
+          <div class="badges">
+            <span class="badge source-badge">{{ item.source }}</span>
+            <span class="badge severity-{{ item.severity }}">{{ item.severity|upper }}</span>
+            <span class="badge">{{ item.threat_category|upper }}</span>
+            {% if "finance" in item.affected_sectors %}
+            <span class="badge finance-badge">FINANCE</span>
+            {% endif %}
+          </div>
+          <p class="line-clamp">{{ item.description }}</p>
+          <p><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source link</a></p>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">No critical or high priority items detected in this run.</div>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Finance Sector Highlights</h2>
+      {% if finance_items %}
+      <div class="card-grid">
+        {% for item in finance_items %}
+        <article class="card">
+          <h3 class="card-title">{{ item.title }}</h3>
+          <div class="badges">
+            <span class="badge source-badge">{{ item.source }}</span>
+            <span class="badge severity-{{ item.severity }}">{{ item.severity|upper }}</span>
+            <span class="badge">{{ item.threat_category|upper }}</span>
+          </div>
+          <p class="line-clamp">{{ item.description }}</p>
+          <p><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source link</a></p>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">No finance-relevant records matched configured keyword rules.</div>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>By Category Breakdown</h2>
+      {% for category_name, category_items in categories.items() %}
+      <details>
+        <summary>{{ category_name|upper }} ({{ category_items|length }})</summary>
+        {% if category_items %}
+          <div class="card-grid" style="margin-top: 10px;">
+            {% for item in category_items %}
+            <article class="card">
+              <h3 class="card-title">{{ item.title }}</h3>
+              <div class="badges">
+                <span class="badge source-badge">{{ item.source }}</span>
+                <span class="badge severity-{{ item.severity }}">{{ item.severity|upper }}</span>
+              </div>
+              <p class="line-clamp">{{ item.description }}</p>
+              <p><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Source link</a></p>
+            </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty" style="margin-top: 10px;">No items in this category.</div>
+        {% endif %}
+      </details>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Raw Feed Summary</h2>
+      {% if all_items %}
+      <table id="raw-table">
+        <thead>
+          <tr>
+            <th><button type="button" data-sort="date_published">Date</button></th>
+            <th>Title</th>
+            <th><button type="button" data-sort="source">Source</button></th>
+            <th><button type="button" data-sort="severity">Severity</button></th>
+            <th>Category</th>
+            <th>Sectors</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in all_items %}
+          <tr>
+            <td data-value="{{ item.date_published }}">{{ item.date_published }}</td>
+            <td>{{ item.title }}</td>
+            <td data-value="{{ item.source }}">{{ item.source }}</td>
+            <td data-value="{{ item.severity }}">{{ item.severity|upper }}</td>
+            <td>{{ item.threat_category|upper }}</td>
+            <td>{{ item.affected_sectors|join(", ") }}</td>
+            <td><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Open</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No normalized items were available for tabular summary.</div>
+      {% endif %}
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const table = document.getElementById('raw-table');
+      if (!table) return;
+
+      const severityRank = { critical: 3, high: 2, medium: 1, low: 0 };
+      const body = table.querySelector('tbody');
+      const buttons = table.querySelectorAll('button[data-sort]');
+
+      function compareValues(a, b, key, direction) {
+        if (key === 'severity') {
+          return direction * ((severityRank[a] || -1) - (severityRank[b] || -1));
+        }
+        if (key === 'date_published') {
+          return direction * (Date.parse(a) - Date.parse(b));
+        }
+        return direction * String(a).localeCompare(String(b));
+      }
+
+      buttons.forEach((button) => {
+        let direction = -1;
+        button.addEventListener('click', () => {
+          const key = button.dataset.sort;
+          const rows = Array.from(body.querySelectorAll('tr'));
+
+          rows.sort((rowA, rowB) => {
+            const index = Array.from(button.parentElement.parentElement.children).indexOf(button.parentElement);
+            const cellA = rowA.children[index];
+            const cellB = rowB.children[index];
+            const valueA = cellA.dataset.value || cellA.textContent.trim().toLowerCase();
+            const valueB = cellB.dataset.value || cellB.textContent.trim().toLowerCase();
+            return compareValues(valueA, valueB, key, direction);
+          });
+
+          rows.forEach((row) => body.appendChild(row));
+          direction *= -1;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

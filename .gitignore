@@ -1,0 +1,26 @@
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+
+# OS/editor artifacts
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets
+.env
+.env.*
+
+# Build artifacts
+build/
+dist/
+*.egg-info/

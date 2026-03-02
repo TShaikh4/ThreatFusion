@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>CISA Cybersecurity Advisories</title>
+    <link>https://www.cisa.gov/cybersecurity-advisories</link>
+    <description>Latest advisories</description>
+    <item>
+      <title>AA26-060A: Ransomware targeting payment infrastructure</title>
+      <link>https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-060a</link>
+      <description>Ransomware operations are targeting payment processing providers.</description>
+      <pubDate>Sat, 28 Feb 2026 10:00:00 GMT</pubDate>
+      <category>Ransomware</category>
+    </item>
+    <item>
+      <title>AA26-045A: Credential theft campaign against federal agencies</title>
+      <link>https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-045a</link>
+      <description>Phishing and credential theft observed across government organizations.</description>
+      <pubDate>Thu, 20 Feb 2026 10:00:00 GMT</pubDate>
+      <category>Credential Access</category>
+    </item>
+  </channel>
+</rss>

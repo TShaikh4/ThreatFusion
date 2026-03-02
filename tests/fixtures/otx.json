@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "id": "pulse-1",
+      "name": "Credential phishing campaign targeting regional banks",
+      "description": "Ongoing phishing and account takeover campaign against financial institutions.",
+      "created": "2026-02-27T10:00:00",
+      "modified": "2026-02-28T10:30:00",
+      "tags": ["phishing", "credential", "finance"],
+      "indicators": [
+        {"indicator": "login-secure-bank.example"},
+        {"indicator": "198.51.100.5"}
+      ],
+      "references": [
+        "https://otx.alienvault.com/pulse/pulse-1"
+      ]
+    },
+    {
+      "id": "pulse-2",
+      "name": "APT campaign exploiting CVE-2025-12345",
+      "description": "Threat actor activity linked to exploitation attempts.",
+      "created": "2026-02-20T08:00:00",
+      "modified": "2026-02-21T08:00:00",
+      "tags": ["apt", "actively exploited"],
+      "indicators": [
+        {"indicator": "malicious.example"}
+      ],
+      "references": [
+        "https://otx.alienvault.com/pulse/pulse-2"
+      ]
+    }
+  ]
+}
